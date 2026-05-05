@@ -293,3 +293,23 @@ if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
 
 
+
+
+
+# Use a relative path so it works on your laptop even after a Git pull
+current_dir = os.path.dirname(os.path.abspath(__file__))
+json_path = os.path.join(current_dir, "gee-service-account.json") 
+
+try:
+    # Ensure the file actually exists where you think it is
+    if not os.path.exists(json_path):
+        print(f"CRITICAL ERROR: Key file not found at {json_path}")
+    else:
+        credentials = ee.ServiceAccountCredentials(
+            "sentinel@gen-lang-client-0483691239.iam.gserviceaccount.com", 
+            json_path
+        )
+        ee.Initialize(credentials)
+        print("✓ GEE Initialization Successful")
+except Exception as e:
+    print(f"GEE Initialization Failed: {e}")
